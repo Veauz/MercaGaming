@@ -1,90 +1,22 @@
-function Checkout({cart,total,confirmar,cerrar}) {
+import { CustomerFields } from './Account'
 
+export default function Checkout({ cart, profile, busy, confirm, back, money }) {
+  const total = cart.reduce((sum, game) => sum + game.precio, 0)
 
-return (
-
-<div className="modal d-block"
-style={{
-background:"rgba(0,0,0,0.7)"
-}}>
-
-
-<div className="modal-dialog">
-
-
-<div className="modal-content p-4">
-
-
-<h2>
-Finalizar compra 🛒
-</h2>
-
-
-<input
-className="form-control mb-2"
-placeholder="Nombre"
-/>
-
-
-<input
-className="form-control mb-2"
-placeholder="Correo"
-/>
-
-
-<input
-className="form-control mb-3"
-placeholder="Dirección"
-/>
-
-
-
-<h4>
-Total: ${total}
-</h4>
-
-
-
-<button
-
-className="btn btn-success"
-
-onClick={confirmar}
-
->
-
-Confirmar compra
-
-</button>
-
-
-
-<button
-
-className="btn btn-secondary ms-2"
-
-onClick={cerrar}
-
->
-
-Cancelar
-
-</button>
-
-
-</div>
-
-
-</div>
-
-
-</div>
-
-
-)
-
-
+  return (
+    <section className="card p-4 mx-auto store-panel">
+      <h1 className="h3">Finalizar compra</h1>
+      <ul>
+        {cart.map((game) => <li key={game.id}>{game.nombre} · {money(game.precio)}</li>)}
+      </ul>
+      <p className="fw-bold">Total: {money(total)}</p>
+      <form className="d-grid gap-3" onSubmit={confirm}>
+        <CustomerFields profile={profile} requireAddress />
+        <button className="btn btn-success" disabled={busy || !cart.length}>Confirmar pedido</button>
+        <button className="btn btn-outline-secondary" type="button" onClick={back} disabled={busy}>
+          Volver al carrito
+        </button>
+      </form>
+    </section>
+  )
 }
-
-
-export default Checkout;

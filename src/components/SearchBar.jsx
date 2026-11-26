@@ -4,6 +4,7 @@ function searchBar({search, setSearch}) {
             <input
             type="text"
             className="form-control"
+            aria-label="Buscar juego"
             placeholder="Buscar juego..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}

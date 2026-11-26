@@ -2,6 +2,7 @@ function FilterBar({ etiquetas, filtro, setFiltro }) {
     return (
         <select
             className="form-select"
+            aria-label="Filtrar por etiqueta"
             value={filtro}
             onChange={(e) => setFiltro(e.target.value)}
         >

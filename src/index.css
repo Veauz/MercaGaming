@@ -50,7 +50,7 @@ h1 {
 
 
 
-.card:hover {
+.game-card-animation .card:hover {
 
     transform:translateY(-8px);
 
@@ -755,4 +755,13 @@ to {
 .form-control,
 .form-select {
     min-height: 48px;
+}
+.store-panel {
+    max-width: 42rem;
+}
+
+.store-detail {
+    background-color: #171923;
+    background-size: cover;
+    background-position: center;
 }

@@ -1,16 +1,27 @@
-# React + Vite
+# MercaGaming
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Tienda de videojuegos con frontend React, API Node.js y cuentas persistentes.
 
-Currently, two official plugins are available:
+## Desarrollo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Usa Node.js 24 y ejecuta `npm ci`.
+2. Ejecuta `npm run dev` y abre la dirección que imprime Vite.
+3. Selecciona **Iniciar sesión** y luego **Crear cuenta**. Desde **Mi cuenta** puedes editar tu nombre y dirección y ver tus pedidos.
 
-## React Compiler
+Vite atiende el frontend y la API en el mismo puerto. El catálogo se puede consultar sin sesión. Los demás datos se guardan por cuenta y reaparecen al iniciar sesión en el mismo servidor. La sesión usa una cookie HTTP-only y caduca a los 14 días.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Ejecutar la versión compilada
 
-## Expanding the ESLint configuration
+Ejecuta `npm run build` y luego `npm start`. El servidor escucha en `http://127.0.0.1:3000` por defecto. Puedes configurarlo con `HOST` y `PORT`. Para publicar detrás de un proxy HTTPS, usa `MERCAGAMING_SECURE_COOKIE=1` y conserva el encabezado original `Host` en el proxy.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+La API guarda los datos en `.data/accounts.json`. Usa una sola instancia del servidor por archivo de datos. Puedes indicar otra ruta persistente con `MERCAGAMING_DATA` al ejecutar `npm start`. Conserva una copia de ese archivo si migras la instalación. El archivo `db.json` conserva los datos de demostración anteriores. Las cuentas nuevas se registran con su propio correo y contraseña.
+
+El checkout registra pedidos y calcula precios en el servidor. No incluye una pasarela de pago.
+
+## Comprobaciones
+
+```sh
+npm run lint
+npm run build
+npm test
+```

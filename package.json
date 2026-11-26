@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "start": "node server/start.mjs",
+    "test": "node --test server/api.test.mjs",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview"
